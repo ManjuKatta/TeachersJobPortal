@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="title">Applicants for {{ job.title }}</h1>
+<div class="job-grid">
+    {% for app in applications %}
+    <div class="card">
+        <h3 style="color: var(--secondary);">{{ app.applicant.username }}</h3>
+        {% if app.cover_letter %}
+            <p><strong>Cover Letter:</strong> {{ app.cover_letter|truncatewords:30 }}</p>
+        {% endif %}
+        {% if app.resume %}
+            <a href="{{ app.resume.url }}" class="btn" style="width: auto; display: inline-block;">Download Resume</a>
+        {% endif %}
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">Applied: {{ app.applied_at|date:"M d, Y H:i" }}</p>
+    </div>
+    {% empty %}
+    <div class="card">
+        <p style="text-align: center; color: var(--text-secondary);">No applicants yet.</p>
+    </div>
+    {% endfor %}
+</div>
+<a href="{% url 'institution_dashboard' %}" class="btn" style="width: auto; display: block; margin: 1.5rem auto;">Back to Dashboard</a>
+{% endblock %}

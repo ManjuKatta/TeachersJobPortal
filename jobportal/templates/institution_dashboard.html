@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="title">Institution Dashboard</h1>
+<div class="job-grid">
+    <div class="card">
+        <h2 style="color: var(--primary); margin-bottom: 1rem;">Your Institution</h2>
+        <p><strong>Description:</strong> {{ profile.bio|default:"Add institution description" }}</p>
+        <p><strong>Location:</strong> {{ profile.location|default:"Add location" }}</p>
+        {% if profile.logo %}
+            <img src="{{ profile.logo.url }}" alt="Logo" style="max-width: 150px; border-radius: 4px; margin: 1rem 0;">
+        {% endif %}
+        <a href="{% url 'profile_edit' %}" class="btn" style="width: auto; display: inline-block;">Edit Profile</a>
+    </div>
+
+    <div class="card">
+        <h2 style="color: var(--primary); margin-bottom: 1rem;">Manage Jobs ({{ jobs.count }})</h2>
+        <a href="{% url 'post_job' %}" class="btn" style="width: auto; display: inline-block;">Post New Job</a>
+        {% for job in jobs %}
+        <div class="card" style="margin: 1rem 0;">
+            <h3 style="color: var(--secondary);">{{ job.title }}</h3>
+            <p>{{ job.description|truncatewords:20 }}</p>
+            <div style="margin-top: 1rem;">
+                <a href="{% url 'job_detail' job.id %}" class="btn" style="width: auto; margin-right: 0.5rem;">View</a>
+                <a href="{% url 'applicants_list' job.id %}" class="btn" style="width: auto;">Applicants</a>
+            </div>
+        </div>
+        {% empty %}
+            <p style="color: var(--text-secondary);">No jobs posted yet. <a href="{% url 'post_job' %}" style="color: var(--secondary);">Post your first job!</a></p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <a href="{% url 'chat_bot' %}" class="btn" style="width: 100%;">AI Recruitment Assistant</a>
+    </div>
+</div>
+{% endblock %}

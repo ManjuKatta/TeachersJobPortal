@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h1 class="title">Apply for {{ job.title }}</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Submit Application</button>
+            <a href="{% url 'teacher_dashboard' %}" class="btn" style="background: #95A5A6;">Back</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

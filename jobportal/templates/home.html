@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="title">Welcome to TeachConnect</h1>
+<div class="card" style="text-align: center; padding: 2rem;">
+    <p style="font-size: 1.2rem; margin-bottom: 1rem;">Connect with opportunities in education. Register or log in to explore teaching positions and institutional openings.</p>
+    {% if not user.is_authenticated %}
+        <a href="{% url 'register' %}" class="btn" style="width: auto; display: inline-block; margin-right: 1rem;">Get Started</a>
+        <a href="{% url 'login' %}" class="btn" style="width: auto; display: inline-block; background: #95A5A6;">Login</a>
+    {% else %}
+        <a href="{% url 'dashboard' %}" class="btn" style="width: auto; display: inline-block;">Go to Dashboard</a>
+    {% endif %}
+</div>
+{% endblock %}

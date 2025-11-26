@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeachConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2C3E50;
+            --secondary: #3498DB;
+            --accent: #E74C3C;
+            --bg-primary: #ECF0F1;
+            --text-primary: #2C3E50;
+            --text-secondary: #7F8C8D;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header { 
+            background: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky; top: 0; z-index: 1000;
+            animation: fadeIn 0.6s ease-out;
+        }
+        nav { 
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 1.8rem; font-weight: 600; color: white; }
+        nav a { 
+            color: white; text-decoration: none; margin: 0 1.5rem; 
+            padding: 0.5rem 1rem; transition: color 0.3s ease, transform 0.3s ease;
+        }
+        nav a:hover { color: var(--secondary); transform: translateY(-2px); }
+
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            animation: slideUp 0.5s ease-out;
+            opacity: 0;
+        }
+        .card.visible { opacity: 1; }
+        .card:hover { transform: translateY(-5px); }
+
+        .job-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 1.5rem; 
+            margin: 1.5rem 0;
+        }
+
+        .form-container {
+            max-width: 500px; margin: 2rem auto;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .form-card {
+            width: 100%; padding: 2rem; background: white; border-radius: 8px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.6s ease-out;
+        }
+        input, textarea, select {
+            width: 100%; padding: 0.75rem; margin: 0.5rem 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        ::placeholder { color: var(--text-secondary); }
+
+        .btn {
+            width: 100%; padding: 0.75rem; margin: 0.5rem 0;
+            background: var(--primary);
+            border: none; border-radius: 4px;
+            color: white; font-size: 1rem; font-weight: 500;
+            cursor: pointer; transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .btn:hover { background: var(--secondary); transform: translateY(-2px); }
+
+        .title { 
+            font-size: 2rem; font-weight: 600; text-align: center; margin: 1.5rem 0;
+            color: var(--primary);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .job-grid { grid-template-columns: 1fr; }
+            .title { font-size: 1.5rem; }
+            nav { flex-direction: column; gap: 1rem; padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">TeachConnect</div>
+            <div>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}">Dashboard</a>
+                    <a href="{% url 'chat_bot' %}">AI Bot</a>
+                    <a href="{% url 'logout' %}">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => card.classList.add('visible'), index * 150);
+            });
+        });
+    </script>
+</body>
+</html>

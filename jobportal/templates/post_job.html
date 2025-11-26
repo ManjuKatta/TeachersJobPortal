@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h1 class="title">Post New Job</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Post Job</button>
+            <a href="{% url 'institution_dashboard' %}" class="btn" style="background: #95A5A6;">Back</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

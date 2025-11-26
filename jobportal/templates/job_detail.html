@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="title">{{ job.title }}</h1>
+<div class="card">
+    <h2 style="color: var(--secondary); margin-bottom: 1rem;">Job Details</h2>
+    <p><strong>Description:</strong> {{ job.description }}</p>
+    <p><strong>Location:</strong> {{ job.location }}</p>
+    <p><strong>Salary:</strong> ${{ job.salary }}</p>
+    <p><strong>Posted by:</strong> {{ job.posted_by.username }}</p>
+    <p><strong>Posted on:</strong> {{ job.created_at|date:"M d, Y" }}</p>
+    {% if user.is_authenticated and user.groups.filter(name='teacher').exists %}
+        <a href="{% url 'apply_job' job.id %}" class="btn" style="width: auto; display: inline-block;">Apply Now</a>
+    {% endif %}
+    <a href="{% url 'teacher_dashboard' %}" class="btn" style="width: auto; display: inline-block; background: #95A5A6;">Back to Dashboard</a>
+</div>
+{% endblock %}
